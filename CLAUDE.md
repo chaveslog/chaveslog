@@ -66,8 +66,25 @@ mensagem WhatsApp) → footer → WhatsApp flutuante.
 - A seção #noticias começa `display:none` e só aparece se alguma API responder —
   abrindo o `index.html` localmente (sem Vercel) ela fica oculta, é o esperado.
 - Todas as fontes exigem User-Agent de navegador (gov.br e CEPEA bloqueiam bots).
-- SEO: head tem JSON-LD LocalBusiness + favicon (`img/favicon.svg` e
-  `img/apple-touch-icon.png`).
+- As funções rodam em São Paulo (`"regions": ["gru1"]` no `vercel.json`), perto das
+  fontes brasileiras. Em Washington (`iad1`, o padrão) uma chamada sem cache levava
+  4–9 s; em `gru1` leva 0,2–0,8 s. Não remover essa linha.
+
+## SEO e rastreamento (dez/2026)
+- Indexadas só a home e `/privacidade.html`; ambas estão no `sitemap.xml`. Página nova
+  indexável entra no sitemap, com `lastmod`.
+- `robots.txt`: `Allow: /`, `Disallow: /api/` e a linha `Sitemap`. O bloqueio de `/api/`
+  é proposital: 31% das requisições do Googlebot eram os JSON e puxavam o tempo médio
+  de resposta para ~1 s. O bloco de notícias/indicadores é conteúdo de terceiros.
+- Title: `ChavesLog | Chaves Transportes e Logística - Granéis Sólidos`. A description e o
+  `alternateName` do JSON-LD também trazem "Chaves Transportes e Logística", que é como
+  a empresa é buscada no Google. Manter o termo ao reescrever esses textos.
+- Head tem JSON-LD LocalBusiness + favicon (`img/favicon.svg` e `img/apple-touch-icon.png`).
+- Redirects permanentes (308) no `vercel.json`: `www` → domínio sem www; `/favicon.ico` e
+  `/apple-touch-icon.png` → `img/`; `/privacidade` → `/privacidade.html`; `/obrigado.html` → `/`;
+  fotos antigas da raiz (`/hero-granel.jpg`, `/sobre.jpg`, `/frota-exemplo.jpg`) → `img/`.
+- `/noticias.json` e `/api/contato` (removidos) ficam em 404 de propósito: não têm
+  equivalente, e redirecionar para a home vira soft 404.
 
 ## Workflow
 1. Pedir alterações em linguagem natural.
