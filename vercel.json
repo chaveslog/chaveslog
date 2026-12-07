@@ -17,7 +17,14 @@
       ],
       "destination": "https://chaveslog.com.br/$1",
       "permanent": true
-    }
+    },
+    { "source": "/favicon.ico", "destination": "/img/favicon.svg", "permanent": true },
+    { "source": "/apple-touch-icon.png", "destination": "/img/apple-touch-icon.png", "permanent": true },
+    { "source": "/privacidade", "destination": "/privacidade.html", "permanent": true },
+    { "source": "/obrigado.html", "destination": "/", "permanent": true },
+    { "source": "/hero-granel.jpg", "destination": "/img/hero-granel.jpg", "permanent": true },
+    { "source": "/sobre.jpg", "destination": "/img/sobre.jpg", "permanent": true },
+    { "source": "/frota-exemplo.jpg", "destination": "/img/frota-exemplo.jpg", "permanent": true }
   ],
   "headers": [
     {
